@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Seçtiğiniz İstanbul mekânlarıyla gezi bütçenizi hesaplayın ve gün gün rotanızı oluşturun.">
+  <title>Gezi Planım | Gezi Rotası</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="plan">
+  <a class="atla-link" href="#icerik">İçeriğe geç</a>
+
+  <header class="site-header">
+    <div class="kapsayici header-ic">
+      <a class="logo" href="index.html" aria-label="Gezi Rotası ana sayfa">
+        <img src="images/logo.svg" alt="" width="40" height="40">
+        <span>Gezi<strong>Rotası</strong></span>
+      </a>
+      <button class="menu-dugme" id="menuDugme" type="button" aria-expanded="false" aria-controls="anaMenu">
+        <span class="menu-cizgi" aria-hidden="true"></span>
+        <span class="gorunmez">Menüyü aç/kapat</span>
+      </button>
+      <nav class="ana-nav" id="anaMenu" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="yerler.html">Gezilecek Yerler</a></li>
+          <li><a href="plan.html">Gezi Planım <span class="rozet" data-fav-sayac aria-label="seçilen yer sayısı">0</span></a></li>
+        </ul>
+        <button class="tema-dugme" id="temaDugme" type="button" aria-pressed="false" title="Tema değiştir">
+          <span aria-hidden="true" class="tema-ikon">🌙</span>
+          <span class="tema-yazi">Koyu tema</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="icerik">
+    <section class="sayfa-baslik">
+      <div class="kapsayici">
+        <p class="ust-baslik">Hesapla ve planla</p>
+        <h1>Gezi Planım</h1>
+        <p>Seçtiğin yerleri gözden geçir, bütçe formunu doldur ve gün gün rotanı oluştur.</p>
+      </div>
+    </section>
+
+    <div class="kapsayici plan-duzen">
+      <!-- SECILEN YERLER -->
+      <section class="panel" aria-labelledby="secilenBaslik">
+        <div class="panel-baslik">
+          <h2 id="secilenBaslik">Seçtiğim yerler</h2>
+          <button type="button" class="metin-dugme" id="tumunuTemizle">Tümünü temizle</button>
+        </div>
+        <ul class="secilen-liste" id="secilenListe" aria-live="polite">
+          <li class="bos-durum">Yükleniyor…</li>
+        </ul>
+        <dl class="ozet-satirlar" id="secilenOzet">
+          <div><dt>Toplam giriş ücreti (kişi başı)</dt><dd id="ozetUcret">0 ₺</dd></div>
+          <div><dt>Toplam gezi süresi</dt><dd id="ozetSure">0 saat</dd></div>
+        </dl>
+      </section>
+
+      <!-- BUTCE FORMU -->
+      <section class="panel" aria-labelledby="formBaslik">
+        <div class="panel-baslik">
+          <h2 id="formBaslik">Bütçe planı</h2>
+          <span class="taslak-bilgi" id="taslakBilgi" aria-live="polite"></span>
+        </div>
+
+        <div class="hata-ozet" id="hataOzet" role="alert" tabindex="-1" hidden></div>
+
+        <form id="planForm" novalidate>
+          <fieldset>
+            <legend>Kişisel bilgiler</legend>
+            <div class="alan-grup">
+              <div class="alan">
+                <label for="adSoyad">Ad Soyad <span class="zorunlu" aria-hidden="true">*</span></label>
+                <input type="text" id="adSoyad" name="adSoyad" autocomplete="name" maxlength="40" required aria-describedby="adSoyadHata">
+                <p class="alan-hata" id="adSoyadHata"></p>
+              </div>
+              <div class="alan">
+                <label for="eposta">E-posta <span class="istege-bagli">(isteğe bağlı)</span></label>
+                <input type="email" id="eposta" name="eposta" autocomplete="email" maxlength="60" aria-describedby="epostaHata">
+                <p class="alan-hata" id="epostaHata"></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>Gezi bilgileri</legend>
+            <div class="alan-grup">
+              <div class="alan">
+                <label for="gunSayisi">Gün sayısı <span class="zorunlu" aria-hidden="true">*</span></label>
+                <input type="number" id="gunSayisi" name="gunSayisi" min="1" max="14" step="1" value="3" required aria-describedby="gunSayisiHata">
+                <p class="alan-hata" id="gunSayisiHata"></p>
+              </div>
+              <div class="alan">
+                <label for="kisiSayisi">Kişi sayısı <span class="zorunlu" aria-hidden="true">*</span></label>
+                <input type="number" id="kisiSayisi" name="kisiSayisi" min="1" max="10" step="1" value="1" required aria-describedby="kisiSayisiHata">
+                <p class="alan-hata" id="kisiSayisiHata"></p>
+              </div>
+            </div>
+            <div class="alan">
+              <label for="konaklama">Konaklama (kişi başı / gece)</label>
+              <select id="konaklama" name="konaklama">
+                <option value="0">Konaklama yok / akraba yanı (0 ₺)</option>
+                <option value="900" selected>Hostel (900 ₺)</option>
+                <option value="2000">Ekonomik otel (2.000 ₺)</option>
+                <option value="3500">Butik otel (3.500 ₺)</option>
+              </select>
+            </div>
+            <div class="alan">
+              <label for="yemek">Günlük yemek bütçesi (kişi başı): <output id="yemekCikti" for="yemek">750 ₺</output></label>
+              <input type="range" id="yemek" name="yemek" min="300" max="2000" step="50" value="750">
+            </div>
+            <fieldset class="radyo-grup">
+              <legend>Ulaşım tercihi</legend>
+              <label><input type="radio" name="ulasim" value="ogrenci" checked> Öğrenci İstanbulkart</label>
+              <label><input type="radio" name="ulasim" value="tam"> Tam İstanbulkart</label>
+              <label><input type="radio" name="ulasim" value="taksi"> Taksi ağırlıklı</label>
+            </fieldset>
+          </fieldset>
+
+          <fieldset>
+            <legend>Bütçe</legend>
+            <div class="alan">
+              <label for="toplamButce">Toplam bütçem (₺) <span class="zorunlu" aria-hidden="true">*</span></label>
+              <input type="number" id="toplamButce" name="toplamButce" min="100" max="1000000" step="50" placeholder="ör. 10000" required aria-describedby="toplamButceHata">
+              <p class="alan-hata" id="toplamButceHata"></p>
+            </div>
+            <div class="alan">
+              <label for="notlar">Notlarım <span class="istege-bagli">(<span id="notSayac">0</span>/200)</span></label>
+              <textarea id="notlar" name="notlar" rows="3" maxlength="200" placeholder="ör. Cumartesi Büyükada'ya gitmek istiyorum"></textarea>
+            </div>
+            <div class="alan alan-onay">
+              <input type="checkbox" id="onay" name="onay" required aria-describedby="onayHata">
+              <label for="onay">Ücretlerin temsili olduğunu anladım. <span class="zorunlu" aria-hidden="true">*</span></label>
+            </div>
+            <p class="alan-hata" id="onayHata"></p>
+          </fieldset>
+
+          <div class="form-dugmeler">
+            <button type="submit" class="dugme dugme-ana">Planı hesapla</button>
+            <button type="reset" class="dugme dugme-cerceve" id="formSifirla">Formu temizle</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <!-- SONUC -->
+    <section class="kapsayici bolum" id="sonucBolum" aria-labelledby="sonucBaslik" hidden>
+      <div class="panel sonuc-panel">
+        <div class="panel-baslik">
+          <h2 id="sonucBaslik" tabindex="-1">Plan özeti</h2>
+          <button type="button" class="dugme dugme-cerceve dugme-kucuk" id="yazdirDugme">🖨️ Yazdır</button>
+        </div>
+        <p class="sonuc-mesaj" id="sonucMesaj"></p>
+        <div class="butce-cubuk" aria-hidden="true"><span id="butceDolum"></span></div>
+        <p class="kucuk" id="butceYuzde"></p>
+        <div class="iki-sutun sonuc-sutun">
+          <div>
+            <h3>Harcama dağılımı</h3>
+            <ul class="dagilim" id="dagilimListe"></ul>
+          </div>
+          <div>
+            <h3>Gün gün rotan</h3>
+            <ol class="rota" id="rotaListe"></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ULASIM TABLOSU (data.json) -->
+    <section class="kapsayici bolum" aria-labelledby="ulasimBaslik">
+      <div class="bolum-baslik">
+        <p class="ust-baslik">Temsili ücretler</p>
+        <h2 id="ulasimBaslik">Ulaşım ücret tablosu</h2>
+      </div>
+      <div class="tablo-sarmal">
+        <table class="tablo">
+          <caption>İstanbul toplu taşıma ve taksi ücretleri (tek biniş, ₺)</caption>
+          <thead>
+            <tr><th scope="col">Araç</th><th scope="col">Tam</th><th scope="col">Öğrenci</th><th scope="col">Açıklama</th></tr>
+          </thead>
+          <tbody id="ulasimTablo">
+            <tr><td colspan="4">Yükleniyor…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="kapsayici footer-ic">
+      <div>
+        <a class="logo logo-acik" href="index.html"><img src="images/logo.svg" alt="" width="32" height="32"><span>Gezi<strong>Rotası</strong></span></a>
+        <p>2416G2003 Web Tasarımı ve Programlama I – Dönem Projesi</p>
+      </div>
+      <nav aria-label="Alt menü">
+        <ul class="footer-menu">
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="yerler.html">Gezilecek Yerler</a></li>
+          <li><a href="plan.html">Gezi Planım</a></li>
+        </ul>
+      </nav>
+      <p class="kucuk">© <span data-yil>2026</span> Gezi Rotası · Ücretler temsilidir.</p>
+    </div>
+  </footer>
+
+  <button class="yukari-dugme" id="yukariDugme" type="button" aria-label="Sayfanın başına dön">↑</button>
+  <div class="bildirim-alani" id="bildirimAlani" role="status" aria-live="polite"></div>
+</body>
+</html>

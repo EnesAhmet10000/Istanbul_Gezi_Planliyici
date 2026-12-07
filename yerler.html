@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="İstanbul'da gezilecek yerler: kategori, yaka ve ücrete göre filtreleyin, favorilerinize ekleyin.">
+  <title>Gezilecek Yerler | Gezi Rotası</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="yerler">
+  <a class="atla-link" href="#icerik">İçeriğe geç</a>
+
+  <header class="site-header">
+    <div class="kapsayici header-ic">
+      <a class="logo" href="index.html" aria-label="Gezi Rotası ana sayfa">
+        <img src="images/logo.svg" alt="" width="40" height="40">
+        <span>Gezi<strong>Rotası</strong></span>
+      </a>
+      <button class="menu-dugme" id="menuDugme" type="button" aria-expanded="false" aria-controls="anaMenu">
+        <span class="menu-cizgi" aria-hidden="true"></span>
+        <span class="gorunmez">Menüyü aç/kapat</span>
+      </button>
+      <nav class="ana-nav" id="anaMenu" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="yerler.html">Gezilecek Yerler</a></li>
+          <li><a href="plan.html">Gezi Planım <span class="rozet" data-fav-sayac aria-label="seçilen yer sayısı">0</span></a></li>
+        </ul>
+        <button class="tema-dugme" id="temaDugme" type="button" aria-pressed="false" title="Tema değiştir">
+          <span aria-hidden="true" class="tema-ikon">🌙</span>
+          <span class="tema-yazi">Koyu tema</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="icerik">
+    <section class="sayfa-baslik">
+      <div class="kapsayici">
+        <p class="ust-baslik">Keşfet ve seç</p>
+        <h1>Gezilecek Yerler</h1>
+        <p>Aradığın yeri bul, filtrele ve ♥ ile gezi planına ekle. Son filtre seçimin hatırlanır.</p>
+      </div>
+    </section>
+
+    <section class="kapsayici bolum bolum-sikisik" aria-labelledby="filtreBaslik">
+      <h2 id="filtreBaslik" class="gorunmez">Filtreler</h2>
+      <form class="filtre-panel" id="filtreForm" role="search">
+        <div class="alan alan-genis">
+          <label for="aramaKutusu">Yer veya semt ara</label>
+          <input type="search" id="aramaKutusu" name="arama" placeholder="ör. Galata, Üsküdar, saray…" maxlength="40" autocomplete="off">
+        </div>
+        <div class="alan">
+          <label for="yakaSecim">Yaka</label>
+          <select id="yakaSecim" name="yaka">
+            <option value="hepsi">Tümü</option>
+            <option value="Avrupa">Avrupa Yakası</option>
+            <option value="Asya">Asya Yakası</option>
+          </select>
+        </div>
+        <div class="alan">
+          <label for="siralamaSecim">Sıralama</label>
+          <select id="siralamaSecim" name="siralama">
+            <option value="puan">Puana göre (yüksek)</option>
+            <option value="ucret-artan">Ücret (düşükten yükseğe)</option>
+            <option value="ucret-azalan">Ücret (yüksekten düşüğe)</option>
+            <option value="ad">Ada göre (A-Z)</option>
+          </select>
+        </div>
+        <div class="alan alan-onay">
+          <input type="checkbox" id="ucretsizSecim" name="ucretsiz">
+          <label for="ucretsizSecim">Sadece ücretsizler</label>
+        </div>
+        <fieldset class="kategori-cipler">
+          <legend>Kategori</legend>
+          <div id="kategoriCipleri" class="cip-grup">
+            <button type="button" class="cip aktif" data-kategori="hepsi" aria-pressed="true">Tümü</button>
+          </div>
+        </fieldset>
+        <button type="reset" class="dugme dugme-cerceve dugme-kucuk" id="filtreSifirla">Filtreleri temizle</button>
+      </form>
+
+      <p class="sonuc-bilgi" id="sonucBilgi" aria-live="polite">Yerler yükleniyor…</p>
+
+      <div class="kart-izgara" id="yerListesi">
+        <!-- Kartlar script.js ile data.json'dan oluşturulur -->
+        <div class="kart iskelet" aria-hidden="true"></div>
+        <div class="kart iskelet" aria-hidden="true"></div>
+        <div class="kart iskelet" aria-hidden="true"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Detay penceresi -->
+  <dialog class="detay-modal" id="detayModal" aria-labelledby="modalBaslik">
+    <article>
+      <img id="modalGorsel" src="images/cami.svg" alt="">
+      <div class="modal-icerik">
+        <p class="ust-baslik" id="modalKategori"></p>
+        <h2 id="modalBaslik">Yer adı</h2>
+        <p id="modalAciklama"></p>
+        <ul class="ozellik-listesi" id="modalOzellikler"></ul>
+        <p class="ipucu-satir"><strong>İpucu:</strong> <span id="modalIpucu"></span></p>
+        <div class="modal-dugmeler">
+          <button type="button" class="dugme dugme-ana" id="modalFavDugme">♥ Planıma ekle</button>
+          <button type="button" class="dugme dugme-cerceve" id="modalKapat">Kapat</button>
+        </div>
+      </div>
+    </article>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="kapsayici footer-ic">
+      <div>
+        <a class="logo logo-acik" href="index.html"><img src="images/logo.svg" alt="" width="32" height="32"><span>Gezi<strong>Rotası</strong></span></a>
+        <p>2416G2003 Web Tasarımı ve Programlama I – Dönem Projesi</p>
+      </div>
+      <nav aria-label="Alt menü">
+        <ul class="footer-menu">
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="yerler.html">Gezilecek Yerler</a></li>
+          <li><a href="plan.html">Gezi Planım</a></li>
+        </ul>
+      </nav>
+      <p class="kucuk">© <span data-yil>2026</span> Gezi Rotası · Ücretler temsilidir.</p>
+    </div>
+  </footer>
+
+  <button class="yukari-dugme" id="yukariDugme" type="button" aria-label="Sayfanın başına dön">↑</button>
+  <div class="bildirim-alani" id="bildirimAlani" role="status" aria-live="polite"></div>
+</body>
+</html>

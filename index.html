@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="İstanbul'da gezilecek yerleri keşfedin, favorilerinizi seçin ve gezi bütçenizi hesaplayın.">
+  <title>Gezi Rotası | İstanbul Gezi ve Bütçe Planlayıcı</title>
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="anasayfa">
+  <a class="atla-link" href="#icerik">İçeriğe geç</a>
+
+  <header class="site-header">
+    <div class="kapsayici header-ic">
+      <a class="logo" href="index.html" aria-label="Gezi Rotası ana sayfa">
+        <img src="images/logo.svg" alt="" width="40" height="40">
+        <span>Gezi<strong>Rotası</strong></span>
+      </a>
+      <button class="menu-dugme" id="menuDugme" type="button" aria-expanded="false" aria-controls="anaMenu">
+        <span class="menu-cizgi" aria-hidden="true"></span>
+        <span class="gorunmez">Menüyü aç/kapat</span>
+      </button>
+      <nav class="ana-nav" id="anaMenu" aria-label="Ana menü">
+        <ul>
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="yerler.html">Gezilecek Yerler</a></li>
+          <li><a href="plan.html">Gezi Planım <span class="rozet" data-fav-sayac aria-label="seçilen yer sayısı">0</span></a></li>
+        </ul>
+        <button class="tema-dugme" id="temaDugme" type="button" aria-pressed="false" title="Tema değiştir">
+          <span aria-hidden="true" class="tema-ikon">🌙</span>
+          <span class="tema-yazi">Koyu tema</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="icerik">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="heroBaslik">
+      <div class="kapsayici hero-ic">
+        <p class="ust-baslik">İki kıta · Tek şehir · Sonsuz rota</p>
+        <h1 id="heroBaslik">İstanbul'u <span class="vurgu">kendi bütçenle</span> keşfet</h1>
+        <p class="hero-metin" id="karsilama">
+          Gezmek istediğin yerleri seç, gün sayını ve bütçeni gir; Gezi Rotası senin için günlük planı ve harcamaları hesaplasın.
+        </p>
+        <div class="hero-dugmeler">
+          <a class="dugme dugme-ana" href="yerler.html">Yerleri keşfet →</a>
+          <a class="dugme dugme-cerceve" href="plan.html">Planımı oluştur</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ISTATISTIKLER (data.json'dan) -->
+    <section class="kapsayici bolum" aria-labelledby="sayilarBaslik">
+      <h2 id="sayilarBaslik" class="gorunmez">Rakamlarla Gezi Rotası</h2>
+      <ul class="istatistikler" id="istatistikler">
+        <li class="istatistik"><span class="sayi" data-hedef="0">–</span><span class="etiket">Gezilecek yer</span></li>
+        <li class="istatistik"><span class="sayi" data-hedef="0">–</span><span class="etiket">Ücretsiz mekân</span></li>
+        <li class="istatistik"><span class="sayi" data-hedef="0">–</span><span class="etiket">Kategori</span></li>
+        <li class="istatistik"><span class="sayi" data-hedef="0">–</span><span class="etiket">Ortalama puan</span></li>
+      </ul>
+    </section>
+
+    <!-- NASIL CALISIR -->
+    <section class="kapsayici bolum" aria-labelledby="nasilBaslik">
+      <div class="bolum-baslik">
+        <p class="ust-baslik">3 adımda gezi</p>
+        <h2 id="nasilBaslik">Nasıl çalışır?</h2>
+      </div>
+      <ol class="adimlar">
+        <li class="adim">
+          <span class="adim-no" aria-hidden="true">1</span>
+          <h3>Keşfet</h3>
+          <p>Tarihi yapılardan adalara kadar <a href="yerler.html">15 farklı mekânı</a> kategori, yaka ve ücrete göre filtrele.</p>
+        </li>
+        <li class="adim">
+          <span class="adim-no" aria-hidden="true">2</span>
+          <h3>Seç</h3>
+          <p>Beğendiğin yerleri ♥ ile favorilerine ekle. Seçimlerin tarayıcında saklanır, sayfayı kapatsan da kaybolmaz.</p>
+        </li>
+        <li class="adim">
+          <span class="adim-no" aria-hidden="true">3</span>
+          <h3>Planla</h3>
+          <p><a href="plan.html">Bütçe formunu</a> doldur; toplam maliyet, kişi başı harcama ve gün gün rota anında hazır.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ONE CIKANLAR -->
+    <section class="kapsayici bolum" aria-labelledby="oneCikanBaslik">
+      <div class="bolum-baslik bolum-baslik-yan">
+        <div>
+          <p class="ust-baslik">En yüksek puanlılar</p>
+          <h2 id="oneCikanBaslik">Öne çıkan yerler</h2>
+        </div>
+        <a class="metin-link" href="yerler.html">Tümünü gör →</a>
+      </div>
+      <div class="kart-izgara" id="oneCikanlar" aria-live="polite">
+        <p class="yukleniyor">Yerler yükleniyor…</p>
+      </div>
+    </section>
+
+    <!-- VIDEO + ORNEK ROTA TABLOSU -->
+    <section class="bolum bolum-koyu" aria-labelledby="videoBaslik">
+      <div class="kapsayici iki-sutun">
+        <figure class="video-kutu">
+          <video controls preload="metadata" poster="media/video-poster.jpg" width="1280" height="720">
+            <source src="media/istanbul-tanitim.mp4" type="video/mp4">
+            <track kind="captions" src="media/istanbul-tanitim.vtt" srclang="tr" label="Türkçe" default>
+            Tarayıcınız video etiketini desteklemiyor.
+          </video>
+          <figcaption>Gezi Rotası tanıtım animasyonu (12 sn, Türkçe altyazılı).</figcaption>
+        </figure>
+        <div>
+          <p class="ust-baslik">Örnek rota</p>
+          <h2 id="videoBaslik">Tarihi Yarımada'da 1 gün</h2>
+          <p>Toplu taşıma ve öğrenci İstanbulkart'ı ile hazırlanmış örnek bir günlük plan:</p>
+          <div class="tablo-sarmal">
+            <table class="tablo">
+              <caption class="gorunmez">Örnek bir günlük rota ve tahmini harcamalar</caption>
+              <thead>
+                <tr><th scope="col">Saat</th><th scope="col">Durak</th><th scope="col">Ulaşım</th><th scope="col">Harcama</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>09:00</td><td>Ayasofya</td><td>Tramvay</td><td>13 ₺</td></tr>
+                <tr><td>10:45</td><td>Yerebatan Sarnıcı</td><td>Yürüyüş</td><td>450 ₺</td></tr>
+                <tr><td>12:30</td><td>Öğle yemeği</td><td>–</td><td>350 ₺</td></tr>
+                <tr><td>14:00</td><td>Kapalıçarşı</td><td>Yürüyüş</td><td>0 ₺</td></tr>
+                <tr><td>16:30</td><td>Eminönü – Üsküdar</td><td>Vapur</td><td>13 ₺</td></tr>
+              </tbody>
+              <tfoot>
+                <tr><th scope="row" colspan="3">Toplam</th><td>826 ₺</td></tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GUNUN IPUCU -->
+    <section class="kapsayici bolum" aria-labelledby="ipucuBaslik">
+      <div class="ipucu-kutu">
+        <div>
+          <h2 id="ipucuBaslik">💡 Günün gezi ipucu</h2>
+          <blockquote id="ipucuMetin" aria-live="polite">İpucu yükleniyor…</blockquote>
+        </div>
+        <button class="dugme dugme-ana" id="ipucuDugme" type="button">Yeni ipucu</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="kapsayici footer-ic">
+      <div>
+        <a class="logo logo-acik" href="index.html"><img src="images/logo.svg" alt="" width="32" height="32"><span>Gezi<strong>Rotası</strong></span></a>
+        <p>2416G2003 Web Tasarımı ve Programlama I – Dönem Projesi</p>
+      </div>
+      <nav aria-label="Alt menü">
+        <ul class="footer-menu">
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="yerler.html">Gezilecek Yerler</a></li>
+          <li><a href="plan.html">Gezi Planım</a></li>
+        </ul>
+      </nav>
+      <p class="kucuk">© <span data-yil>2026</span> Gezi Rotası · Ücretler temsilidir.</p>
+    </div>
+  </footer>
+
+  <button class="yukari-dugme" id="yukariDugme" type="button" aria-label="Sayfanın başına dön">↑</button>
+  <div class="bildirim-alani" id="bildirimAlani" role="status" aria-live="polite"></div>
+</body>
+</html>
